@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Muse Ring - Lumiere Jewels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            font-family: 'Lora', serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant', serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Lora', serif;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons img {
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 60px;
+        }
+
+        .product-image {
+            flex: 1;
+        }
+
+        .product-image img {
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .stars {
+            color: #D4AF37;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .reviews {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .order-button {
+            background-color: #D4AF37;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Lora', serif;
+        }
+
+        .order-button:hover {
+            background-color: #c19d2e;
+        }
+
+        .favorite-button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Lora', serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .favorite-button:hover {
+            background-color: #555;
+        }
+
+        .favorite-button img {
+            height: 20px;
+        }
+
+        .characteristics {
+            margin-top: 40px;
+        }
+
+        .characteristics h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .characteristics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .characteristic-item {
+            margin-bottom: 10px;
+        }
+
+        .characteristic-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .characteristic-value {
+            color: #333;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #D4AF37;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #D4AF37;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #555;
+        }
+
+        .social-payment {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-payment img {
+            height: 30px;
+        }
+
+        .copyright {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="main/logo.png" alt="Lumiere Logo">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="#">Earrings</a></li>
+                <li><a href="#">Rings</a></li>
+                <li><a href="#">Pendants</a></li>
+                <li><a href="#">About us</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <a href="/search" class="icon-link" aria-label="Search">
+                <img src="main/search.png" alt="Search">
+            </a>
+            <a href="/favorites" class="icon-link" aria-label="Favorites">
+                <img src="main/favorite.png" alt="Favorite">
+            </a>
+            <a href="cart.html" class="icon-link" aria-label="Cart">
+                <img src="main/basket.png" alt="Basket">
+            </a>
+            <a href="/profile" class="icon-link" aria-label="Profile">
+                <img src="main/profile.png" alt="Profile">
+            </a>
+        </div>
+    </header>
+
+    <main class="product-container">
+        <div class="product-image">
+            <img src="goods/IRring.png" alt="The Imperial Muse Ring">
+        </div>
+        
+        <div class="product-details">
+            <h1 class="product-name">The "Imperial Muse" Ring</h1>
+            
+            <div class="product-rating">
+                <div class="stars">★★★★★</div>
+                <div class="reviews">(228)</div>
+            </div>
+            
+            <div class="product-price">$52,000</div>
+            
+            <div class="product-actions">
+                <button class="order-button">Order Jewelry</button>
+                <button class="favorite-button">
+                    <img src="main/favorite.png" alt="Add to favorites">
+                    Add to favorites
+                </button>
+            </div>
+            
+            <div class="characteristics">
+                <h2>Main Characteristics</h2>
+                <div class="characteristics-grid">
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Product Code:</span>
+                        <span class="characteristic-value">IM-Ring-ARE-01</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Collection:</span>
+                        <span class="characteristic-value">Imperial Muse</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Insert Color:</span>
+                        <span class="characteristic-value">Purple, Red, Green</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Cut Type:</span>
+                        <span class="characteristic-value">Emerald Cut (Emerald), Round Brilliant Cut (Ruby, Amethyst)</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Engraving:</span>
+                        <span class="characteristic-value">Milgrain (filigree border) on the sides of the stones</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Style:</span>
+                        <span class="characteristic-value">Modern Luxury, Avant-Garde</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Theme:</span>
+                        <span class="characteristic-value">Regal Power, Trinity</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Number of Stones:</span>
+                        <span class="characteristic-value">3 main + 36 (micro-pave black diamonds)</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Set Type:</span>
+                        <span class="characteristic-value">Ring</span>
+                    </div>
+                    <div class="characteristic-item">
+                        <span class="characteristic-label">Average Weight:</span>
+                        <span class="characteristic-value">9.8 grams</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="main/logo.png" alt="Lumiere Logo">
+                <p>We have been creating jewelry that has been a part of your story since 1988</p>
+            </div>
+            <div class="footer-column">
+                <h3>Catalog</h3>
+                <ul>
+                    <li><a href="#">Rings</a></li>
+                    <li><a href="#">Earrings</a></li>
+                    <li><a href="#">Suspensions</a></li>
+                    <li><a href="#">Bracelets</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">New products</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Assistance</h3>
+                <ul>
+                    <li><a href="#">Delivery and payment</a></li>
+                    <li><a href="#">Warranty and Refund</a></li>
+                    <li><a href="#">Ring Sizes</a></li>
+                    <li><a href="#">Jewelry care</a></li>
+                    <li><a href="#">Frequent questions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacts</h3>
+                <ul>
+                    <li>+7 (495) 123-45-67</li>
+                    <li>hello@lumiere.ru</li>
+                    <li>Daily from 10:00 to 22:00</li>
+                    <li>Moscow, Arbat St., 25</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">© 2025 Lumiere Jewels. All rights reserved.</div>
+            <div class="social-payment">
+                <img src="main/socNet.png" alt="Social networks">
+                <img src="main/payment.png" alt="Payment methods">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

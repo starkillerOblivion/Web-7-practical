@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog - Lumiere Jewels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            font-family: 'Lora', serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant', serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Lora', serif;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons img {
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .catalog-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+
+        .filters {
+            flex: 0 0 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .filters h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .filter-options input[type="checkbox"],
+        .filter-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #D4AF37;
+        }
+
+        .price-range {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .price-inputs input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Lora', serif;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .filter-button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .apply-button {
+            background-color: #D4AF37;
+            color: white;
+        }
+
+        .apply-button:hover {
+            background-color: #c19d2e;
+        }
+
+        .reset-button {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .reset-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+
+        .products-section {
+            flex: 1;
+        }
+
+        .products-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .product {
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            color: white;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: #D4AF37;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .product-button {
+            background-color: #D4AF37;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            transition: background-color 0.3s;
+        }
+
+        .product-button:hover {
+            background-color: #c19d2e;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #D4AF37;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #D4AF37;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #555;
+        }
+
+        .social-payment {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-payment img {
+            height: 30px;
+        }
+
+        .copyright {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="main/logo.png" alt="Lumiere Logo">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" style="color: #D4AF37;">Catalog</a></li>
+                <li><a href="#">Earrings</a></li>
+                <li><a href="#">Rings</a></li>
+                <li><a href="#">Pendants</a></li>
+                <li><a href="#">About us</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <a href="/search" class="icon-link" aria-label="Search">
+                <img src="main/search.png" alt="Search">
+            </a>
+            <a href="/favorites" class="icon-link" aria-label="Favorites">
+                <img src="main/favorite.png" alt="Favorite">
+            </a>
+            <a href="/cart" class="icon-link" aria-label="Cart">
+                <img src="main/basket.png" alt="Basket">
+            </a>
+            <a href="/profile" class="icon-link" aria-label="Profile">
+                <img src="main/profile.png" alt="Profile">
+            </a>
+        </div>
+    </header>
+
+    <div class="catalog-container">
+        <aside class="filters">
+            <h2>Product Selection</h2>
+            
+            <div class="filter-group">
+                <h3>Collection:</h3>
+                <div class="filter-options">
+                    <label>
+                        <input type="checkbox">
+                        Celestial
+                    </label>
+                    <label>
+                        <input type="checkbox">
+                        Heritage
+                    </label>
+                    <label>
+                        <input type="checkbox">
+                        Avant-Garde
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Material:</h3>
+                <div class="filter-options">
+                    <label>
+                        <input type="radio" name="material" checked>
+                        Platinum 950
+                    </label>
+                    <label>
+                        <input type="radio" name="material">
+                        White Gold 750
+                    </label>
+                    <label>
+                        <input type="radio" name="material">
+                        Yellow Gold 750
+                    </label>
+                    <label>
+                        <input type="radio" name="material">
+                        Rose Gold 750
+                    </label>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="filter-group">
+                <h3>Primary Gemstone:</h3>
+                <div class="filter-options">
+                    <label>
+                        <input type="radio" name="gemstone">
+                        Diamond
+                    </label>
+                    <label>
+                        <input type="radio" name="gemstone">
+                        Emerald
+                    </label>
+                    <label>
+                        <input type="radio" name="gemstone">
+                        Ruby
+                    </label>
+                    <label>
+                        <input type="radio" name="gemstone">
+                        Sapphire
+                    </label>
+                    <label>
+                        <input type="radio" name="gemstone">
+                        No Stone
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Price Range:</h3>
+                <div class="price-range">
+                    <div class="price-inputs">
+                        <input type="text" placeholder="From">
+                        <input type="text" placeholder="To">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-button apply-button">Apply Filters</button>
+                <button class="filter-button reset-button">Reset</button>
+            </div>
+        </aside>
+        
+        <section class="products-section">
+            <h2>Our Collection</h2>
+            
+            <div class="products-grid">
+                <div class="product">
+                    <img src="catalog/loveBracelets.png" alt="The Lovebirds Bracelets" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">The "Lovebirds" Bracelets</h3>
+                        <p class="product-price">$53,600</p>
+                        <button class="product-button">Order Jewelry</button>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <img src="catalog/SAring.png" alt="The Shadow of an Angel Ring" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">The "Shadow of an Angel" Ring</h3>
+                        <p class="product-price">$72,300</p>
+                        <button class="product-button">Order Jewelry</button>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <img src="catalog/IEdrops.png" alt="The Imperial Emerald Drops" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">The "Imperial Emerald" Drops</h3>
+                        <p class="product-price">$18,750</p>
+                        <button class="product-button">Order Jewelry</button>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <img src="catalog/ADMajesty.png" alt="The Art Deco Majesty" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">The "Art Deco" Majesty</h3>
+                        <p class="product-price">$48,750</p>
+                        <button class="product-button">Order Jewelry</button>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <img src="catalog/EBnecklage.png" alt="The Ethereal Bloom Necklace" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">The "Ethereal Bloom" Necklace</h3>
+                        <p class="product-price">$1,850,000</p>
+                        <button class="product-button">Order Jewelry</button>
+                    </div>
+                </div>
+                
+                <div class="product">
+                    <img src="catalog/CDchain.png" alt="The Celestia Diamond Chain" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">The "Celestia Diamond" Chain</h3>
+                        <p class="product-price">$51,800</p>
+                        <button class="product-button">Order Jewelry</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="main/logo.png" alt="Lumiere Logo">
+                <p>Lumiere: Art born of light. Creating timeless jewelry since 1988.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Catalog</h3>
+                <ul>
+                    <li><a href="#">Rings</a></li>
+                    <li><a href="#">Earrings</a></li>
+                    <li><a href="#">Suspensions</a></li>
+                    <li><a href="#">Bracelets</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">New products</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Assistance</h3>
+                <ul>
+                    <li><a href="#">Delivery and payment</a></li>
+                    <li><a href="#">Warranty and Refund</a></li>
+                    <li><a href="#">Ring Sizes</a></li>
+                    <li><a href="#">Jewelry care</a></li>
+                    <li><a href="#">Frequent questions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="#">Our story</a></li>
+                    <li><a href="#">Craftsmanship</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacts</h3>
+                <ul>
+                    <li>+7 (499) 123-45-67</li>
+                    <li>hello@lumiere.ru</li>
+                    <li>Daily from 10:00 to 22:00</li>
+                    <li>Moscow, Arbat St., 25</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">© 2025 Lumiere Jewels. All rights reserved.</div>
+            <div class="social-payment">
+                <img src="main/socNet.png" alt="Social networks">
+                <img src="main/payment.png" alt="Payment methods">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

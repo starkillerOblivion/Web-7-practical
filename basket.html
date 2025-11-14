@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Lumiere Jewels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            font-family: 'Lora', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant', serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Lora', serif;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons img {
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .cart-container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cart-icon-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .cart-icon {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cart-icon-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .cart-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .cart-description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #666;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .return-button {
+            display: inline-block;
+            background-color: #D4AF37;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+            margin-bottom: 60px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+        }
+
+        .return-button:hover {
+            background-color: #c19d2e;
+        }
+
+        .suggestions {
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .suggestions h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .suggestion-product {
+            background-color: #000;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            color: white;
+        }
+
+        .suggestion-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .suggestion-info {
+            padding: 20px;
+        }
+
+        .suggestion-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .suggestion-price {
+            font-size: 1.1rem;
+            color: #D4AF37;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .suggestion-button {
+            background-color: #D4AF37;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .suggestion-button:hover {
+            background-color: #c19d2e;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 40px 30px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #D4AF37;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #D4AF37;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #555;
+        }
+
+        .social-payment {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-payment img {
+            height: 30px;
+        }
+
+        .copyright {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 30px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="main/logo.png" alt="Lumiere Logo">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="#">Earrings</a></li>
+                <li><a href="#">Rings</a></li>
+                <li><a href="#">Pendants</a></li>
+                <li><a href="#">About us</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <a href="/search" class="icon-link" aria-label="Search">
+                <img src="main/search.png" alt="Search">
+            </a>
+            <a href="/favorites" class="icon-link" aria-label="Favorites">
+                <img src="main/favorite.png" alt="Favorite">
+            </a>
+            <a href="cart.html" class="icon-link" aria-label="Cart">
+                <img src="main/basket.png" alt="Basket">
+            </a>
+            <a href="/profile" class="icon-link" aria-label="Profile">
+                <img src="main/profile.png" alt="Profile">
+            </a>
+        </div>
+    </header>
+
+    <main class="cart-container">
+        <div class="cart-icon-container">
+            <div class="cart-icon-background"></div>
+            <img src="basket/basket_sad.png" alt="Empty Cart" class="cart-icon">
+        </div>
+        <h2 class="cart-subtitle">Your cart is currently empty</h2>
+        <p class="cart-description">You can return to the catalog or select from the suggested options</p>
+        <button class="return-button">Return to shopping</button>
+        
+        <div class="suggestions">
+            <h2>You might also like</h2>
+            <div class="suggestions-grid">
+                <div class="suggestion-product">
+                    <img src="catalog\SAring.png" alt="The Shadow of an Angel Ring" class="suggestion-image">
+                    <div class="suggestion-info">
+                        <h3 class="suggestion-name">The "Shadow of an Angel" Ring</h3>
+                        <p class="suggestion-price">$72,300</p>
+                        <button class="suggestion-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="suggestion-product">
+                    <img src="catalog\IEdrops.png" alt="The Imperial Emerald Drops" class="suggestion-image">
+                    <div class="suggestion-info">
+                        <h3 class="suggestion-name">The "Imperial Emerald" Drops</h3>
+                        <p class="suggestion-price">$18,750</p>
+                        <button class="suggestion-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="suggestion-product">
+                    <img src="catalog\ADMajesty.png" alt="The Art Deco Majesty" class="suggestion-image">
+                    <div class="suggestion-info">
+                        <h3 class="suggestion-name">The "Art Deco" Majesty</h3>
+                        <p class="suggestion-price">$48,750</p>
+                        <button class="suggestion-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="main/logo.png" alt="Lumiere Logo">
+                <p>We have been creating jewelry that has been a part of your story since 1988</p>
+            </div>
+            <div class="footer-column">
+                <h3>Catalog</h3>
+                <ul>
+                    <li><a href="#">Rings</a></li>
+                    <li><a href="#">Earrings</a></li>
+                    <li><a href="#">Suspensions</a></li>
+                    <li><a href="#">Bracelets</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">New products</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Assistance</h3>
+                <ul>
+                    <li><a href="#">Delivery and payment</a></li>
+                    <li><a href="#">Warranty and Refund</a></li>
+                    <li><a href="#">Ring Sizes</a></li>
+                    <li><a href="#">Jewelry care</a></li>
+                    <li><a href="#">Frequent questions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="#">Our story</a></li>
+                    <li><a href="#">Craftsmanship</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacts</h3>
+                <ul>
+                    <li>+7 (495) 123-45-67</li>
+                    <li>hello@lumiere.ru</li>
+                    <li>Daily from 10:00 to 22:00</li>
+                    <li>Moscow, Arbat St., 25</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">© 2025 Lumiere Jewels. All rights reserved.</div>
+            <div class="social-payment">
+                <img src="main/socNet.png" alt="Social networks">
+                <img src="main/payment.png" alt="Payment methods">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

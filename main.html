@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumiere - Art born of light</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            font-family: 'Lora', serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant', serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Lora', serif;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons img {
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .banner {
+            background-color: black;
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .cta-button {
+            background-color: #D4AF37;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            font-family: 'Lora', serif;
+        }
+
+        .cta-button:hover {
+            background-color: #c19d2e;
+        }
+
+        .brand-story {
+            display: flex;
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .brand-story-content {
+            flex: 1;
+        }
+
+        .brand-story h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .brand-story p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .brand-story-image {
+            flex: 1;
+        }
+
+        .brand-story-image img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .special-offers {
+            padding: 60px 40px;
+            background-color: #f5f5f5;
+        }
+
+        .special-offers h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .offers-container {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .offer {
+            flex: 1;
+            background-color: #000;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            color: white;
+        }
+
+        .offer-image {
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .offer h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .offer p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: white;
+        }
+
+        .learn-more {
+            background-color: #D4AF37;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .learn-more:hover {
+            background-color: #c19d2e;
+        }
+
+        .products {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .products-header h2 {
+            font-size: 2.2rem;
+        }
+
+        .view-all {
+            background-color: #D4AF37;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .view-all:hover {
+            background-color: #c19d2e;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .product {
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            color: white;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: #D4AF37;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .product-button {
+            background-color: #D4AF37;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            transition: background-color 0.3s;
+        }
+
+        .product-button:hover {
+            background-color: #c19d2e;
+        }
+
+        .contacts {
+            padding: 80px 40px;
+            background-color: #f5f5f5;
+        }
+
+        .contacts-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 60px;
+        }
+
+        .contacts-info {
+            flex: 1;
+        }
+
+        .contacts-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-text p {
+            line-height: 1.6;
+        }
+
+        .map {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #D4AF37;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #D4AF37;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #555;
+        }
+
+        .social-payment {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-payment img {
+            height: 30px;
+        }
+
+        .copyright {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="main/logo.png" alt="Lumiere Logo">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Catalog</a></li>
+                <li><a href="#">Earrings</a></li>
+                <li><a href="#">Rings</a></li>
+                <li><a href="#">Pendants</a></li>
+                <li><a href="#">About us</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <a href="/search" class="icon-link" aria-label="Search">
+                <img src="main/search.png" alt="Search">
+            </a>
+            <a href="/favorites" class="icon-link" aria-label="Favorites">
+                <img src="main/favorite.png" alt="Favorite">
+            </a>
+            <a href="/cart" class="icon-link" aria-label="Cart">
+                <img src="main/basket.png" alt="Basket">
+            </a>
+            <a href="/profile" class="icon-link" aria-label="Profile">
+                <img src="main/profile.png" alt="Profile">
+            </a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <img src="main/necklace.png" alt="Necklace" class="hero-image">
+    </div>
+
+    <div class="banner">
+        <h1>The glow is timeless</h1>
+        <button class="cta-button">View the collection</button>
+    </div>
+
+    <section class="brand-story">
+        <div class="brand-story-content">
+            <h2>Lumiere: Art born of light</h2>
+            <p>Every piece of jewelry is not just an accessory. It's a story that you create. This is a moment of happiness, frozen in precious metals and stones. Since 1988, we have been creating jewelry that becomes a part of your life, emphasizing your uniqueness and giving you a sense of beauty.</p>
+            <p>We believe that jewelry is the magic of transformation. It has the power to make an ordinary day special, and an important moment unforgettable. We reject mass production, creating limited collections in which the soul of our master and attention to every detail are invested. Our mission is to give you not just a thing, but a source of confidence and inspiration.</p>
+        </div>
+        <div class="brand-story-image">
+            <img src="main/hands.png" alt="Hands with jewelry">
+        </div>
+    </section>
+
+    <section class="special-offers">
+        <h2>Special Offers</h2>
+        <div class="offers-container">
+            <div class="offer">
+                <img src="main/discount.png" alt="30% discount" class="offer-image">
+                <h3>-30% on All Rings</h3>
+                <p>Hurry to buy the ring of your dreams at a special price. The promotion is valid until the end of the month.</p>
+                <a href="#" class="learn-more">Learn more</a>
+            </div>
+            <div class="offer">
+                <img src="main/gift.png" alt="Gift with purchase" class="offer-image">
+                <h3>Gift with Purchase</h3>
+                <p>When you buy any item from $250, we gift you a branded velvet jewelry case.</p>
+                <a href="#" class="learn-more">Learn more</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="products-header">
+            <h2>Popular Products</h2>
+            <a href="#" class="view-all">View All Products</a>
+        </div>
+        <div class="products-grid">
+            <div class="product">
+                <img src="main/ODRing.png" alt="The Opal Dreams Ring" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">The Opal Dreams Ring</h3>
+                    <p class="product-price">$55,000</p>
+                    <button class="product-button">Order Jewelry</button>
+                </div>
+            </div>
+            <div class="product">
+                <img src="main/WWEaring.png" alt="Whisper of the Wind Earrings" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">"Whisper of the Wind" Earrings</h3>
+                    <p class="product-price">$42,300</p>
+                    <button class="product-button">Order Jewelry</button>
+                </div>
+            </div>
+            <div class="product">
+                <img src="main/GDbracelet.png" alt="Garnet Dawn Bracelet" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Garnet Dawn Bracelet</h3>
+                    <p class="product-price">$47,800</p>
+                    <button class="product-button">Order Jewelry</button>
+                </div>
+            </div>
+            <div class="product">
+                <img src="main/PEpendant.png" alt="The Power of the Earth Pendant" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">The "Power of the Earth" Pendant</h3>
+                    <p class="product-price">$78,100</p>
+                    <button class="product-button">Order Jewelry</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts">
+        <div class="contacts-container">
+            <div class="contacts-info">
+                <h2>Contacts</h2>
+                <div class="contact-item">
+                    <img src="main/location.png" alt="Location" class="contact-icon">
+                    <div class="contact-text">
+                        <h3>Visit Us</h3>
+                        <p>25 Arbat Street, Moscow</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <img src="main/phone.png" alt="Phone" class="contact-icon">
+                    <div class="contact-text">
+                        <h3>Get In Touch</h3>
+                        <p>+7 (495) 123-45-67<br>hello@lumiere.ru</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <img src="main/diamond.png" alt="Hours" class="contact-icon">
+                    <div class="contact-text">
+                        <h3>Hours</h3>
+                        <p>Daily from 10:00 to 22:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map">
+                <img src="main/map.png" alt="Store location map">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="main/logo.png" alt="Lumiere Logo">
+                <p>Lumiere: Art born of light. Creating timeless jewelry since 1988.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Catalog</h3>
+                <ul>
+                    <li><a href="#">Rings</a></li>
+                    <li><a href="#">Earrings</a></li>
+                    <li><a href="#">Suspensions</a></li>
+                    <li><a href="#">Bracelets</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">New products</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Assistance</h3>
+                <ul>
+                    <li><a href="#">Delivery and payment</a></li>
+                    <li><a href="#">Warranty and Refund</a></li>
+                    <li><a href="#">Ring Sizes</a></li>
+                    <li><a href="#">Jewelry care</a></li>
+                    <li><a href="#">Frequent questions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="#">Our story</a></li>
+                    <li><a href="#">Craftsmanship</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacts</h3>
+                <ul>
+                    <li>+7 (499) 123-45-67</li>
+                    <li>hello@lumiere.ru</li>
+                    <li>Daily from 10:00 to 22:00</li>
+                    <li>Moscow, Arbat St., 25</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">© 2025 Lumiere Jewels. All rights reserved.</div>
+            <div class="social-payment">
+                <img src="main/socNet.png" alt="Social networks">
+                <img src="main/payment.png" alt="Payment methods">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
